@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09091b">
+    <meta name="description" content="A neon-soaked mystery question game for your crew.">
+    <title>The Mystery Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./retro.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body data-theme="retro">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="app-shell">
+      <div class="arcade-marquee" aria-hidden="true">
+        <span>✦ 1 UP</span><strong id="arcade-title">THE MYSTERY CHALLENGE</strong><span>FREE PLAY ✦</span>
+      </div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="The Mystery Challenge home"><span class="brand-icon">✳</span><span>MYSTERY<span class="brand-accent">/</span>CHALLENGE<small>THE PARTY GAME FOR YOUR PEOPLE</small></span></a>
+        <div class="topbar-right">
+          <span class="online-indicator"><i></i> READY TO PLAY</span>
+          <button class="audio-toggle" id="music-toggle" type="button" aria-pressed="true" aria-label="Turn music off"><span aria-hidden="true">♫</span> <span class="toggle-label">MUSIC ON</span></button>
+          <button class="audio-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound effects off"><span aria-hidden="true">◖))</span> <span class="toggle-label">SFX ON</span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="screen welcome-screen" id="welcome-screen">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEW FAVORITE TEAM TRADITION <span class="spark">✳</span></div>
+            <h1>THE<br><span class="title-outline">MYSTERY</span><br><span class="title-gradient">CHALLENGE<span class="title-period">.</span></span></h1>
+            <p class="welcome-subtitle">A little mystery. <span>A lot of personality.</span></p>
+            <p class="welcome-description">Pick a card. Reveal the mystery. Let the fun begin! Your next great conversation is just a flip away.</p>
+            <button class="primary-button" id="welcome-start" type="button"><span>LET'S PLAY</span><span class="button-arrow">↗</span></button>
+            <div class="welcome-note"><span class="pixel-heart">♥</span> MADE FOR GOOD PEOPLE &amp; GREAT CONVERSATIONS</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="art-star star-one">✦</span><span class="art-star star-two">✳</span><span class="art-star star-three">✧</span>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-card hero-card-back"><span>✦</span></div>
+            <div class="hero-card hero-card-front"><div class="hero-card-inner"><span class="hero-card-top">THE UNKNOWN AWAITS</span><span class="hero-question">?</span><span class="hero-card-bottom">PICK YOUR FATE ✦</span></div></div>
+            <div class="art-tag tag-top">01 / THE QUESTION</div>
+            <div class="art-tag tag-bottom">02 / THE PLAYER</div>
+            <div class="art-caption">A GAME OF <strong>CHANCE &amp; CHAT</strong></div>
+          </div>
+        </section>
+
+        <section class="screen setup-screen" id="setup-screen" hidden>
+          <div class="section-heading">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> FIRST THINGS FIRST</div><h2>BUILD YOUR <span>DECKS.</span></h2><p>Bring your people and your best questions. We'll handle the mystery.</p></div>
+            <div class="heading-stamp">GOOD TIMES<br><strong>LOADING... ✳</strong></div>
+          </div>
+          <div class="game-title-field">
+            <label for="game-title-input">GAME TITLE <span>/ OPTIONAL</span></label>
+            <input id="game-title-input" type="text" maxlength="60" placeholder="THE MYSTERY CHALLENGE">
+            <p>Give your game a name. Leave blank for the original title.</p>
+          </div>
+          <div class="setup-grid">
+            <div class="setup-panel panel-people">
+              <div class="panel-topline"><span>01 / THE PLAYERS</span><span class="panel-symbol">✳</span></div>
+              <h3>Who's playing<span class="pink">?</span></h3>
+              <p>Add your crew, one name per line.</p>
+              <label class="sr-only" for="people-input">Player names, one per line</label>
+              <textarea id="people-input" placeholder="Alex&#10;Sam&#10;Jordan" spellcheck="false"></textarea>
+              <div class="input-footer"><span><strong id="people-count">00</strong> PLAYERS ADDED</span><span>ONE PER LINE ↵</span></div>
+            </div>
+            <div class="setup-panel panel-questions">
+              <div class="panel-topline"><span>02 / THE QUESTIONS</span><span class="panel-symbol">✦</span></div>
+              <h3>What are we asking<span class="cyan">?</span></h3>
+              <p>Keep it curious. One question per line.</p>
+              <label class="sr-only" for="questions-input">Questions, one per line</label>
+              <textarea id="questions-input" placeholder="What's your hidden talent?&#10;Your most unpopular food opinion?&#10;Where would you teleport right now?"></textarea>
+              <div class="input-footer"><span><strong id="questions-count">00</strong> QUESTIONS ADDED</span><span>ONE PER LINE ↵</span></div>
+            </div>
+          </div>
+          <div class="setup-bottom"><div><strong>THE RULES ARE SIMPLE <span>✦</span></strong><p>One question. One player. No repeats. Good vibes only.</p><p id="setup-feedback" class="setup-feedback" role="status"></p></div><button class="primary-button" id="start-game" type="button" disabled><span>SHUFFLE &amp; START</span><span class="button-arrow">↗</span></button></div>
+        </section>
+
+        <section class="screen game-screen" id="game-screen" hidden>
+          <div class="game-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE GAME IS ON</div><h2>LET THE <span>MYSTERY</span> BEGIN.</h2><p>One flip closer to a great story.</p></div><div class="round-badge"><span>NOW PLAYING</span><strong>ROUND <b id="round-number">01</b><em> / </em><b id="round-total">01</b></strong></div></div>
+          <div class="game-layout">
+            <div class="decks">
+              <div class="deck-section question-section">
+                <div class="deck-header"><div><span class="deck-index">01 / THE QUESTION</span><h3>Pick your <span>question.</span></h3></div><div class="deck-count"><strong id="questions-left">00</strong><span>LEFT</span></div></div>
+                <p class="deck-instruction" id="question-instruction">Choose a card to reveal your question.</p>
+                <div class="card-grid" id="question-deck" role="region" tabindex="0" aria-label="Mystery question cards"></div>
+                <p class="deck-scroll-hint" id="question-scroll-hint" hidden>SCROLL FOR MORE CARDS ↓</p>
+              </div>
+              <div class="deck-divider"><span>✦</span></div>
+              <div class="deck-section player-section">
+                <div class="deck-header"><div><span class="deck-index">02 / THE PLAYER</span><h3>Pick your <span>player.</span></h3></div><div class="deck-count"><strong id="players-left">00</strong><span>LEFT</span></div></div>
+                <p class="deck-instruction" id="player-instruction">A question comes first. Then it's someone's time to shine.</p>
+                <div class="card-grid" id="player-deck" role="region" tabindex="0" aria-label="Mystery player cards"></div>
+                <p class="deck-scroll-hint" id="player-scroll-hint" hidden>SCROLL FOR MORE CARDS ↓</p>
+              </div>
+            </div>
+            <aside class="reveal-panel" aria-live="polite">
+              <div class="reveal-top"><span>THE REVEAL</span><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="reveal-content"><div class="reveal-star">✳</div><p class="reveal-kicker" id="reveal-kicker">THE STAGE IS YOURS</p><h3 id="reveal-question">A little mystery<br>never hurt.</h3><div class="reveal-line"></div><p class="player-label" id="player-label">THE LUCKY PLAYER</p><p class="reveal-player" id="reveal-player">Waiting for a flip <span>✦</span></p></div>
+              <div class="reveal-bottom"><p id="game-status">PICK A QUESTION CARD TO GET STARTED</p><button class="primary-button next-button" id="next-round" type="button" hidden><span>NEXT ROUND</span><span class="button-arrow">→</span></button></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen end-screen" id="end-screen" hidden>
+          <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="end-content"><div class="end-icon">✳</div><div class="eyebrow"><span class="eyebrow-dot"></span> THAT'S A WRAP</div><h2>GAME <span>OVER.</span></h2><p class="end-subtitle">Well played, you wonderful humans.</p><p class="end-description">The cards have spoken, the stories have been told, and the good times were very much had.</p>
+            <div class="stats"><div><strong id="final-rounds">00</strong><span>ROUNDS PLAYED</span></div><div><strong id="final-questions">00</strong><span>QUESTIONS USED</span></div><div><strong id="final-players">00</strong><span>PLAYERS PLAYED</span></div></div>
+            <div class="last-round" id="last-round"></div><p class="remaining-note" id="remaining-note"></p>
+            <div class="end-actions"><button class="primary-button" id="play-again" type="button"><span>PLAY AGAIN</span><span class="button-arrow">↗</span></button><button class="secondary-button" id="new-game" type="button">NEW GAME <span>↗</span></button></div>
+          </div>
+        </section>
+      </main>
+      <footer><span>© THE MYSTERY CHALLENGE <span class="footer-star">✳</span> GOOD TIMES AHEAD</span><span>MADE FOR PLAYING TOGETHER <span class="footer-heart">♥</span></span></footer>
+    </div>
+  </body>
+</html>
