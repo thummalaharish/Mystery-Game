@@ -1,0 +1,407 @@
+.arcade-marquee { display: none; }
+
+/* A chunky cabinet and low-resolution game screen, rather than a modern neon UI. */
+body[data-theme="retro"] {
+  --pink: #ff6c92;
+  --cyan: #62e8dd;
+  --yellow: #ffdd49;
+  --muted: #c4c6cf;
+  background-color: #111527;
+  background-image: repeating-linear-gradient(45deg, #171b30 0 10px, #111527 10px 20px);
+}
+body[data-theme="retro"] .app-shell {
+  width: min(1200px, calc(100% - 48px));
+  min-height: calc(100vh - 40px);
+  margin: 20px auto;
+  padding: 0 34px;
+  border: 8px solid #666d7c;
+  outline: 4px solid #171824;
+  background: #111426;
+  box-shadow: inset 0 0 0 4px #272b42, 12px 12px 0 #070913;
+}
+body[data-theme="retro"] .arcade-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 -34px;
+  padding: 15px 20px;
+  border-bottom: 5px solid #070a13;
+  background: #b52e42;
+  color: #fff3c1;
+  font: 8px/1.6 var(--pixel);
+  text-align: center;
+}
+body[data-theme="retro"] .arcade-marquee strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #ffdf57;
+  font-size: 13px;
+  text-shadow: 3px 3px #4c172a;
+  text-transform: uppercase;
+}
+body[data-theme="retro"] .ambient { display: none; }
+body[data-theme="retro"] .stars {
+  background-image: radial-gradient(#8b97ae 1px, transparent 1px);
+  background-size: 81px 79px;
+  opacity: .2;
+  animation: none;
+}
+body[data-theme="retro"] .scanlines {
+  opacity: .16;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, #000 4px 5px);
+}
+body[data-theme="retro"] .topbar {
+  height: auto;
+  min-height: 84px;
+  border-bottom: 4px solid #454c60;
+}
+body[data-theme="retro"] .brand {
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.5;
+  text-shadow: 2px 2px #712d42;
+}
+body[data-theme="retro"] .brand-icon { color: #ffdd49; text-shadow: 2px 2px #7f2b3a; }
+body[data-theme="retro"] .brand small { color: #b8bccb; font: 8px var(--mono); text-shadow: none; }
+body[data-theme="retro"] .online-indicator { color: #d7d9de; }
+body[data-theme="retro"] .audio-toggle {
+  border: 2px solid;
+  border-color: #a8adba #34394a #34394a #a8adba;
+  border-radius: 0;
+  background: #44495b;
+  color: #fff;
+  box-shadow: 3px 3px 0 #080a12;
+}
+body[data-theme="retro"] .audio-toggle > span:first-child { color: #ffdc53; }
+body[data-theme="retro"] .welcome-screen {
+  position: relative;
+  min-height: 590px;
+  gap: 15px;
+}
+body[data-theme="retro"] .welcome-copy { position: relative; z-index: 1; }
+body[data-theme="retro"] .eyebrow {
+  color: #ffdd49;
+  font: 9px/1.8 var(--pixel);
+  letter-spacing: 0;
+}
+body[data-theme="retro"] .eyebrow-dot { background: #ffdd49; box-shadow: none; }
+body[data-theme="retro"] h1 {
+  margin: 25px 0 27px;
+  color: #fff2d6;
+  font: normal 700 clamp(25px, 3.35vw, 43px)/1.6 var(--pixel);
+  letter-spacing: -.075em;
+  text-shadow: 4px 4px #b3343e, 7px 7px #3b1a2e;
+}
+body[data-theme="retro"] .title-outline { color: #ffdd49; -webkit-text-stroke: 0; }
+body[data-theme="retro"] .title-gradient {
+  color: #6de0d4;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+body[data-theme="retro"] .title-period { color: #ffdd49; }
+body[data-theme="retro"] .welcome-subtitle {
+  color: #fff2d6;
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+body[data-theme="retro"] .welcome-subtitle span { color: #ff8e9d; }
+body[data-theme="retro"] .welcome-description { color: #c9cbd2; font-family: var(--mono); line-height: 1.7; }
+body[data-theme="retro"] .welcome-note { color: #aeb4c3; }
+body[data-theme="retro"] .primary-button {
+  border: 3px solid;
+  border-color: #fff1a4 #a05b20 #a05b20 #fff1a4;
+  border-radius: 0;
+  background: #e6a833;
+  color: #241a1a;
+  box-shadow: 5px 5px 0 #080a12;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.6;
+}
+body[data-theme="retro"] .primary-button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  background: #ffca47;
+  box-shadow: 7px 7px 0 #080a12;
+}
+body[data-theme="retro"] .primary-button:active:not(:disabled) { box-shadow: 1px 1px 0 #080a12; }
+body[data-theme="retro"] .hero-art {
+  height: 460px;
+  border: 6px solid #454c60;
+  background-color: #182238;
+  background-image: radial-gradient(#c9cbd4 1px, transparent 1px), radial-gradient(#f5be5d 1px, transparent 1px);
+  background-position: 0 0, 25px 33px;
+  background-size: 57px 53px, 89px 83px;
+  box-shadow: inset 0 0 0 5px #0b1321, 7px 7px 0 #080a12;
+}
+body[data-theme="retro"] .hero-art::before {
+  content: "SELECT YOUR CARD";
+  position: absolute;
+  top: 20px;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: #ffdd49;
+  filter: none;
+  font: 9px/1.5 var(--pixel);
+  text-align: center;
+}
+body[data-theme="retro"] .orbit { display: none; }
+body[data-theme="retro"] .hero-card {
+  width: 185px;
+  height: 255px;
+  border-radius: 0;
+  box-shadow: 7px 7px 0 #080a12;
+}
+body[data-theme="retro"] .hero-card-back {
+  border: 5px solid #a9e3de;
+  background: repeating-linear-gradient(45deg, #387a85 0 12px, #205d72 12px 24px);
+  transform: rotate(9deg) translate(49px, 0);
+}
+body[data-theme="retro"] .hero-card-back::after { border: 2px dashed #b5e7db; border-radius: 0; }
+body[data-theme="retro"] .hero-card-front {
+  border: 5px solid #ffd56c;
+  background: #b53c49;
+  transform: rotate(-8deg) translate(-28px, -3px);
+  animation: retro-float 3s steps(2, end) infinite;
+}
+body[data-theme="retro"] .hero-card-inner {
+  inset: 9px;
+  border: 3px dashed #ffc974;
+  border-radius: 0;
+  background: #87304a;
+}
+body[data-theme="retro"] .hero-card-top,
+body[data-theme="retro"] .hero-card-bottom { color: #fff2c7; font-weight: 700; }
+body[data-theme="retro"] .hero-question {
+  color: #ffdd49;
+  font: 125px/1 var(--pixel);
+  text-shadow: 5px 5px #57243c;
+}
+body[data-theme="retro"] .art-star { color: #ffdd49; animation: twinkle 1s steps(2, end) infinite alternate; }
+body[data-theme="retro"] .art-tag {
+  padding: 8px;
+  border: 2px solid #e8dcc2;
+  background: #28374e;
+  color: #fff2ce;
+  font: 8px/1.4 var(--pixel);
+  box-shadow: 3px 3px #080a12;
+}
+body[data-theme="retro"] .tag-top { top: 19%; left: 3%; }
+body[data-theme="retro"] .tag-bottom { right: 3%; bottom: 20%; }
+body[data-theme="retro"] .art-caption { bottom: 17px; color: #d2d3d5; }
+body[data-theme="retro"] footer { border-top: 4px solid #454c60; color: #a7adbc; }
+
+body[data-theme="retro"] .section-heading h2,
+body[data-theme="retro"] .game-heading h2,
+body[data-theme="retro"] .end-screen h2 {
+  color: #ffdf57;
+  font: normal 700 clamp(21px, 2.6vw, 32px)/1.5 var(--pixel);
+  letter-spacing: -.06em;
+  text-shadow: 3px 3px #953744;
+}
+body[data-theme="retro"] .section-heading h2 span,
+body[data-theme="retro"] .game-heading h2 span,
+body[data-theme="retro"] .end-screen h2 span { color: #72dfd4; }
+body[data-theme="retro"] .section-heading p,
+body[data-theme="retro"] .game-heading p { color: #c9cbd2; }
+body[data-theme="retro"] .setup-panel,
+body[data-theme="retro"] .decks,
+body[data-theme="retro"] .reveal-panel,
+body[data-theme="retro"] .stats {
+  border: 4px solid #666d7d;
+  border-radius: 0;
+  background: #242a3b;
+  box-shadow: inset 0 0 0 3px #111727, 6px 6px 0 #080a12;
+}
+body[data-theme="retro"] .setup-panel::before { top: -4px; height: 4px; }
+body[data-theme="retro"] .setup-panel textarea {
+  border: 3px solid;
+  border-color: #0c111b #8b929b #8b929b #0c111b;
+  border-radius: 0;
+  background: #111827;
+  color: #fff;
+  font-family: var(--mono);
+}
+body[data-theme="retro"] .setup-panel textarea::placeholder { color: #a5a9b5; }
+body[data-theme="retro"] .game-title-field {
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  border: 4px solid #666d7d;
+  background: #242a3b;
+  box-shadow: inset 0 0 0 3px #111727, 6px 6px 0 #080a12;
+}
+body[data-theme="retro"] .game-title-field label {
+  display: block;
+  margin-bottom: 10px;
+  color: #ffdd49;
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+}
+body[data-theme="retro"] .game-title-field label span { color: #c9ccd4; }
+body[data-theme="retro"] .game-title-field input {
+  width: 100%;
+  padding: 12px;
+  border: 3px solid;
+  border-color: #0c111b #8b929b #8b929b #0c111b;
+  border-radius: 0;
+  background: #111827;
+  color: #fff;
+  font: 14px var(--mono);
+}
+body[data-theme="retro"] .game-title-field input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+body[data-theme="retro"] .game-title-field input::placeholder { color: #a5a9b5; }
+body[data-theme="retro"] .game-title-field p { margin-top: 8px; color: #c9ccd4; font-size: 12px; }
+body[data-theme="retro"] .setup-panel > p,
+body[data-theme="retro"] .deck-instruction,
+body[data-theme="retro"] .setup-bottom p { color: #c9ccd4; }
+body[data-theme="retro"] .input-footer,
+body[data-theme="retro"] .round-badge span,
+body[data-theme="retro"] .deck-count span,
+body[data-theme="retro"] .player-label { color: #c8cbd3; }
+body[data-theme="retro"] .round-badge,
+body[data-theme="retro"] .deck-count,
+body[data-theme="retro"] .heading-stamp {
+  border: 3px solid #727b8a;
+  background: #141d2a;
+  box-shadow: 3px 3px #080a12;
+}
+body[data-theme="retro"] .deck-header h3 { font-family: var(--mono); font-weight: 700; }
+body[data-theme="retro"] .card-front {
+  border: 3px solid #86d9d4;
+  border-radius: 0;
+  background: repeating-linear-gradient(45deg, #2c7381 0 8px, #245668 8px 16px);
+  box-shadow: inset 0 0 0 3px #152d40, 3px 3px #080a12;
+}
+body[data-theme="retro"] .player-card .card-front {
+  border-color: #f8b4a1;
+  background: repeating-linear-gradient(45deg, #b74a50 0 8px, #85394b 8px 16px);
+  box-shadow: inset 0 0 0 3px #542a3c, 3px 3px #080a12;
+}
+body[data-theme="retro"] .card-mystery { font-family: var(--pixel); font-size: 35px; text-shadow: 3px 3px #254151; }
+body[data-theme="retro"] .player-card .card-mystery { font-size: 28px; }
+body[data-theme="retro"] .card-back { border-radius: 0; }
+body[data-theme="retro"] .reveal-top { background: #a83243; color: #fff2d6; font-weight: 700; }
+body[data-theme="retro"] .reveal-bottom { color: #e9e9ee; }
+body[data-theme="retro"] .secondary-button {
+  border: 3px solid #a1aab5;
+  border-radius: 0;
+  background: #445269;
+  box-shadow: 4px 4px #080a12;
+}
+body[data-theme="retro"] .stats span,
+body[data-theme="retro"] .remaining-note { color: #d0d2d8; }
+.deck-scroll-hint {
+  margin: 8px 0 0;
+  color: #c9ccd4;
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+@keyframes retro-float {
+  from { transform: rotate(-8deg) translate(-28px, -3px); }
+  to { transform: rotate(-8deg) translate(-28px, -10px); }
+}
+
+@media (min-width: 851px) {
+  body[data-theme="retro"] .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 12px;
+    max-height: 380px;
+  }
+  body[data-theme="retro"] .mystery-card { height: 145px; }
+  body[data-theme="retro"] .card-mystery { font-size: 45px; }
+  body[data-theme="retro"] .player-card .card-mystery { font-size: 38px; }
+  body[data-theme="retro"] .card-back { font-size: 12px; }
+}
+
+@media (min-width: 1001px) and (min-height: 600px) {
+  body.game-active { display: flow-root; }
+  body.game-active .app-shell {
+    height: calc(100dvh - 40px);
+    min-height: 0;
+  }
+  body.game-active main { min-height: 0; }
+  body.game-active .game-screen {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 18px 0;
+  }
+  body.game-active .game-heading { flex: none; margin-bottom: 16px; }
+  body.game-active .game-heading h2 { margin: 6px 0; }
+  body.game-active .game-layout {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  }
+  body.game-active .decks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-height: 0;
+    padding: 18px;
+  }
+  body.game-active .deck-divider { display: none; }
+  body.game-active .deck-section { display: flex; flex-direction: column; min-height: 0; }
+  body.game-active .deck-instruction { min-height: 32px; }
+  body.game-active .card-grid {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    grid-auto-rows: 145px;
+    align-content: start;
+  }
+  body.game-active .reveal-panel { min-height: 0; }
+  body.game-active .reveal-content { min-height: 0; overflow-y: auto; justify-content: safe center; }
+  body.game-active .reveal-top,
+  body.game-active .reveal-bottom { flex: none; }
+  body.game-active footer { min-height: 40px; }
+}
+
+@media (min-width: 1001px) and (min-height: 600px) and (max-height: 700px) {
+  body.game-active .arcade-marquee { padding: 8px 20px; }
+  body.game-active .arcade-marquee strong { font-size: 10px; }
+  body.game-active .topbar { min-height: 50px; }
+  body.game-active .game-screen { padding: 10px 0; }
+  body.game-active .game-heading { margin-bottom: 8px; }
+  body.game-active .game-heading h2 { font-size: 18px; }
+  body.game-active .game-heading p { display: none; }
+  body.game-active .decks { padding: 12px; }
+  body.game-active .deck-header h3 { font-size: 18px; }
+  body.game-active .deck-instruction { min-height: 0; margin: 4px 0 8px; }
+  body.game-active footer { display: none; }
+}
+
+@media (max-width: 1000px) {
+  .online-indicator { display: none; }
+  .topbar-right { gap: 6px; }
+  body[data-theme="retro"] .brand small { display: none; }
+}
+@media (max-width: 850px) {
+  .topbar { height: auto; min-height: 74px; padding: 12px 0; flex-wrap: wrap; gap: 10px; }
+  .topbar-right { width: 100%; justify-content: flex-start; }
+  body[data-theme="retro"] .topbar { min-height: 74px; }
+}
+@media (max-width: 600px) {
+  .topbar-right { width: 100%; justify-content: space-between; }
+  body[data-theme="retro"] .app-shell { width: calc(100% - 16px); min-height: calc(100vh - 16px); margin: 8px auto; padding: 0 14px; border-width: 5px; box-shadow: 4px 4px #070913; }
+  body[data-theme="retro"] .arcade-marquee { margin: 0 -14px; padding: 12px 8px; gap: 5px; font-size: 6px; }
+  body[data-theme="retro"] .arcade-marquee strong { font-size: 8px; }
+  body[data-theme="retro"] .welcome-screen { min-height: 0; padding-top: 35px; }
+  body[data-theme="retro"] .eyebrow { font-size: 7px; }
+  body[data-theme="retro"] h1 { font-size: clamp(20px, 6.1vw, 32px); line-height: 1.7; }
+  body[data-theme="retro"] .hero-art { height: 360px; transform: none; margin: 40px 0 10px; }
+  body[data-theme="retro"] .hero-art::before { font-size: 7px; }
+  body[data-theme="retro"] .hero-card { width: 155px; height: 210px; }
+  body[data-theme="retro"] .hero-question { font-size: 95px; }
+  body[data-theme="retro"] .hero-card-top,
+  body[data-theme="retro"] .hero-card-bottom { font-size: 7px; }
+  body[data-theme="retro"] .art-tag { font-size: 6px; }
+  body[data-theme="retro"] .section-heading h2,
+  body[data-theme="retro"] .game-heading h2,
+  body[data-theme="retro"] .end-screen h2 { font-size: 20px; }
+}
