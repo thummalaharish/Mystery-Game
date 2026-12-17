@@ -2,6 +2,10 @@
 
 A browser-based arcade game for picking a question and a player without repeats.
 
+
+# Live on
+<https://thummalaharish.github.io/Mystery-Game/>
+
 ## Run
 
 Requires Node.js. From this directory, run `npm start` and open <http://127.0.0.1:3000>. Run `npm test` for the game-logic tests.
